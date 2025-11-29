@@ -1,0 +1,75 @@
+<script type="text/x-template" id="tpl-tracking">
+  <div>
+    <div class="controls">
+      <div class="control-group">
+        <label class="small">Cari DO / NIM</label>
+        <input class="input" v-model="q" @keyup.enter="doSearch" @keyup.esc="clearSearch" placeholder="Nomor DO atau NIM" />
+      </div>
+      <div class="control-group">
+        <label class="small">Tambah DO</label>
+        <button class="small-btn" @click="openAdd">Tambah DO</button>
+      </div>
+    </div>
+
+    <div v-if="list.length===0" class="small">Tidak ada data tracking</div>
+
+    <div v-for="(entry, i) in list" :key="i" style="margin-bottom:12px;background:white;padding:8px;border-radius:6px">
+      <div class="row">
+        <strong>{{entry.doNo}}</strong> — {{entry.nama}} ({{entry.nim}})
+        <div style="margin-left:auto">{{formatDate(entry.tanggalKirim)}} | {{formatCurrency(entry.total)}}</div>
+      </div>
+      <div class="small">Paket: {{entry.paket}} — Ekspedisi: {{entry.ekspedisi}}</div>
+      <div style="margin-top:8px">
+        <strong>Status:</strong> {{entry.status}}
+        <div>
+          <ul>
+            <li v-for="(p,idx) in entry.perjalanan" :key="idx">{{p.waktu}} — {{p.keterangan}}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- add DO modal -->
+    <app-modal v-if="modal.show" @close="modal.show=false">
+      <template v-slot:header>Tambah <small>Delivery Order</small></template>
+      <template v-slot:body>
+        <div class="form-inline">
+          <div class="control-group">
+            <label class="small">NIM</label>
+            <input class="input" v-model="modal.form.nim" />
+          </div>
+          <div class="control-group">
+            <label class="small">Nama</label>
+            <input class="input" v-model="modal.form.nama" />
+          </div>
+          <div class="control-group">
+            <label class="small">Ekspedisi</label>
+            <select class="input" v-model="modal.form.ekspedisi">
+              <option v-for="p in pengirimanList" :key="p.kode" :value="p.nama">{{p.nama}}</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label class="small">Pilih Paket</label>
+            <select class="input" v-model="modal.form.paket" @change="onPaketChange">
+              <option value="">--Pilih--</option>
+              <option v-for="p in paketList" :key="p.kode" :value="p.kode">{{p.kode}} - {{p.nama}}</option>
+            </select>
+            <div v-if="selectedPaket">
+              <small>Isi paket: <span v-for="(i,idx) in selectedPaket.isi" :key="idx">{{i}}<span v-if="idx<selectedPaket.isi.length-1">, </span></span></small>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="small">Tanggal Kirim</label>
+            <input class="input" v-model="modal.form.tanggalKirim" placeholder="YYYY-MM-DD" />
+            <small class="small">Contoh: 2025-08-25</small>
+          </div>
+        </div>
+      </template>
+      <template v-slot:footer>
+        <button class="small-btn" @click="saveDO">Simpan</button>
+        <button class="small-btn" @click="modal.show=false">Batal</button>
+      </template>
+    </app-modal>
+  </div>
+</script>

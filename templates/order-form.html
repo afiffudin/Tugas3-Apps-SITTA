@@ -1,0 +1,30 @@
+<script type="text/x-template" id="tpl-order">
+  <div>
+    <h3>Form Order Paket</h3>
+    <div class="form-inline">
+      <div class="control-group">
+        <label class="small">Pilih Paket</label>
+        <select class="input" v-model="form.paket" @change="onPaketChange">
+          <option value="">-- Pilih --</option>
+          <option v-for="p in paketList" :key="p.kode" :value="p.kode">{{p.kode}} - {{p.nama}}</option>
+        </select>
+      </div>
+      <div v-if="selected">
+        <p class="small">Isi paket: <span v-for="(i,idx) in selected.isi" :key="idx">{{i}}{{idx<selected.isi.length-1? ', ':''}}</span></p>
+      </div>
+      <div class="control-group">
+        <label class="small">Jumlah</label>
+        <input class="input" type="number" v-model.number="form.qty" min="1" />
+      </div>
+      <div class="control-group">
+        <label class="small">&nbsp;</label>
+        <button class="small-btn" @click="createOrder">Order</button>
+      </div>
+    </div>
+
+    <div v-if="lastOrder" style="margin-top:12px;background:white;padding:8px;border-radius:6px">
+      <strong>Order Terakhir</strong>
+      <div> Paket: {{lastOrder.paket}} | Qty: {{lastOrder.qty}} | Total: {{formatCurrency(lastOrder.total)}}</div>
+    </div>
+  </div>
+</script>

@@ -1,0 +1,26 @@
+body{font-family:Inter, system-ui, Arial; margin:0; background:#f6f7fb; color:#222}
+.app-header{background:#2b6cb0;color:white;padding:16px}
+.app-header h1{margin:0;font-size:18px}
+.tabs{margin-top:8px}
+.tabs button{margin-right:8px;padding:8px 12px;border-radius:6px;border:none;background:rgba(255,255,255,0.12);color:white;cursor:pointer}
+.tabs button.active{background:white;color:#2b6cb0;font-weight:600}
+.app-main{padding:16px}
+.table{width:100%;border-collapse:collapse;background:white;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.table th, .table td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.control-group{display:flex;flex-direction:column}
+.small-btn{padding:6px 8px;border-radius:6px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.filter-reset{background:#e53e3e;color:white;border:none}
+.badge{display:inline-block;padding:4px 8px;border-radius:12px;font-size:12px}
+.status-safe{background:#e6fffa;color:#0b5; border:1px solid #bde}
+.status-warning{background:#fffaf0;color:#d97706}
+.status-empty{background:#fff5f5;color:#c53030}
+.form-inline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+.modal{background:white;padding:16px;border-radius:8px;width:420px;max-width:95%}
+.tooltip{position:absolute;background:#222;color:white;padding:6px;border-radius:6px;font-size:13px;z-index:50;max-width:260px}
+.actions{display:flex;gap:6px}
+.icon-btn{border:none;background:transparent;cursor:pointer}
+.row{display:flex;gap:8px;align-items:center}
+.input{padding:6px 8px;border-radius:6px;border:1px solid #ccc}
+.small{font-size:12px}

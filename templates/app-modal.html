@@ -1,0 +1,9 @@
+<script type="text/x-template" id="tpl-modal">
+  <div class="modal-backdrop" @click.self="$emit('close')">
+    <div class="modal">
+      <div class="modal-header"><slot name="header"></slot></div>
+      <div class="modal-body"><slot name="body"></slot></div>
+      <div class="modal-footer" style="margin-top:12px;text-align:right"><slot name="footer"></slot></div>
+    </div>
+  </div>
+</script>
